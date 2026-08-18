@@ -1,0 +1,65 @@
+{% if erro %}
+<p class="erro">{{ erro }}</p>
+{% elif info %}
+<div class="resultado">
+
+  <section class="bloco veredito veredito--{{ info.veredito.status_sinal }}">
+    <h2>Veredito</h2>
+    <p class="frase-sinal">{{ info.veredito.frase_sinal }}</p>
+    <ul class="detalhes">
+      <li>Estado: {{ info.veredito.state or "desconhecido" }}</li>
+      {% if info.veredito.up_time_formatado %}<li>{{ info.veredito.up_time_formatado }}</li>{% endif %}
+      {% if info.veredito.rx_power_dbm is not none %}<li>Potência óptica: {{ info.veredito.rx_power_dbm }} dBm</li>{% endif %}
+      {% if info.veredito.software_version %}
+        <li>
+          Firmware: {{ info.veredito.software_version }}
+          {% if info.veredito.versao_desatualizada %}<span class="alerta">defasado</span>{% endif %}
+        </li>
+      {% endif %}
+    </ul>
+  </section>
+
+  <section class="bloco">
+    <h2>Wi-Fi</h2>
+    {% if info.wifi %}
+    <table>
+      <thead><tr><th>SSID</th><th>Banda</th><th>Canal</th><th>Dispositivos</th></tr></thead>
+      <tbody>
+        {% for rede in info.wifi %}
+        <tr>
+          <td>{{ rede.get('ssid-name', rede.get('ssid', '—')) }}</td>
+          <td>{{ rede.get('band', rede.get('wifi-band', '—')) }}</td>
+          <td>{{ rede.get('channel', '—') }}</td>
+          <td>{{ rede.get('device-number', '—') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="vazio">Nenhuma rede encontrada.</p>
+    {% endif %}
+  </section>
+
+  <section class="bloco">
+    <h2>Dispositivos conectados</h2>
+    {% if info.dispositivos %}
+    <ul class="lista-dispositivos">
+      {% for d in info.dispositivos %}
+      <li class="{{ 'sinal-fraco' if d.get('sinal_fraco') else '' }}">
+        <strong>{{ d.get('device-name', 'Dispositivo sem nome') }}</strong>
+        <span>{{ d.get('connect-interface', '—') }}</span>
+        {% if d.get('uplink-wifi-band') %}<span>{{ d.get('uplink-wifi-band') }}</span>{% endif %}
+        {% if 'transmit-power' in d %}<span>{{ d.get('transmit-power') }} dBm</span>{% endif %}
+        <span>{{ d.get('online-duration', '—') }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="vazio">Nenhum dispositivo online.</p>
+    {% endif %}
+  </section>
+
+</div>
+{% else %}
+<p class="vazio">Digite algo e busque para ver o resultado.</p>
+{% endif %}

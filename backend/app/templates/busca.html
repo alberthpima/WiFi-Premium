@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Buscar gateway — Painel Premium Wi-Fi{% endblock %}
+{% block conteudo %}
+<div class="tela-busca">
+  <form id="form-busca" class="campo-busca">
+    <input
+      id="q" name="q" type="text" autocomplete="off" autofocus
+      placeholder="MAC, SN, PPPoE, GPON SN, LOID, contrato ou alias">
+    <button type="submit">Buscar</button>
+  </form>
+  <div id="resultado"></div>
+</div>
+<script src="/static/js/painel.js"></script>
+{% endblock %}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Painel Premium Wi-Fi{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/estilo.css">
+</head>
+<body>
+  {% if usuario %}
+  <header class="topo">
+    <span class="marca">Painel Premium Wi-Fi</span>
+    <span class="usuario">{{ usuario.nome }} · {{ usuario.papel.value }}</span>
+    <form action="/logout" method="post"><button class="link" type="submit">Sair</button></form>
+  </header>
+  {% endif %}
+  <main>
+    {% block conteudo %}{% endblock %}
+  </main>
+</body>
+</html>
